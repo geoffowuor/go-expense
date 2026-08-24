@@ -33,3 +33,14 @@ func (h *ExpenseHandler) CreateCategory(c fiber.Ctx) error {
 	return c.Status(fiber.StatusCreated).JSON(category)
 
 }
+
+func (h *ExpenseHandler) GetCategory(c fiber.Ctx) error {
+	var category []models.Category
+	if err := h.DB.Find(&category).Error; err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"Error": "Failed to get category",
+		})
+	}
+
+	return c.JSON(category)
+}
