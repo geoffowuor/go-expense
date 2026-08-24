@@ -25,6 +25,11 @@ func main() {
 
 	app.Post("/api/categories", expenseHandler.CreateCategory)
 	app.Get("/api/categories", expenseHandler.GetCategory)
+	app.Post("/api/expenses", expenseHandler.CreateExpense)
+	app.Get("/api/expenses", expenseHandler.GetExpense)
+	app.Get("/api/expenses/summary", expenseHandler.GetSummary)
+
+	app.Get("/api/expenses/:id", expenseHandler.GetExpenseByID)
 
 	log.Fatal(app.Listen(":3000"))
 
