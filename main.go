@@ -24,6 +24,7 @@ func main() {
 	app := fiber.New()
 
 	app.Post("/api/categories", expenseHandler.CreateCategory)
+	app.Get("/api/categories", expenseHandler.GetCategory)
 
 	log.Fatal(app.Listen(":3000"))
 
