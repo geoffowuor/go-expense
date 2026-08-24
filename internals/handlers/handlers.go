@@ -117,3 +117,21 @@ func (h *ExpenseHandler) GetSummary(c fiber.Ctx) error {
 		"expense_count":  expenseCount,
 	})
 }
+
+func (h *ExpenseHandler) GetExpensesByCategory(c fiber.Ctx) error {
+	categoryID, err := strconv.Atoi(c.Params("category_id"))
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"error": "Invalid category ID",
+		})
+	}
+
+	var expenses []models.Expense
+	if err := h.DB.Where("category_id = ?", categoryID).Find(&expenses).Error; err != nil {
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{
+			"error": "Failed to get expenses",
+		})
+	}
+
+	return c.JSON(expenses)
+}
