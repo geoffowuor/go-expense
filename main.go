@@ -30,6 +30,7 @@ func main() {
 	app.Get("/api/expenses/summary", expenseHandler.GetSummary)
 
 	app.Get("/api/expenses/:id", expenseHandler.GetExpenseByID)
+	app.Get("/api/expenses/category/:category_id", expenseHandler.GetExpensesByCategory)
 
 	log.Fatal(app.Listen(":3000"))
 
