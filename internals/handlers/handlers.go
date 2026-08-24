@@ -106,15 +106,21 @@ func (h *ExpenseHandler) GetSummary(c fiber.Ctx) error {
 	var totalExpenses float64
 	var categoryCount int64
 	var expenseCount int64
+	var lowestExpense float64
+	var highestExpense float64
 
 	h.DB.Model(&models.Expense{}).Select("SUM(amount)").Scan(&totalExpenses)
 	h.DB.Model(&models.Category{}).Count(&categoryCount)
 	h.DB.Model(&models.Expense{}).Count(&expenseCount)
+	h.DB.Model(&models.Expense{}).Select("MIN(amount)").Scan(&lowestExpense)
+	h.DB.Model(&models.Expense{}).Select("MAX(amount)").Scan(&highestExpense)
 
 	return c.JSON(fiber.Map{
-		"total_expenses": totalExpenses,
-		"category_count": categoryCount,
-		"expense_count":  expenseCount,
+		"total_expenses":  totalExpenses,
+		"category_count":  categoryCount,
+		"expense_count":   expenseCount,
+		"lowest_expense":  lowestExpense,
+		"highest_expense": highestExpense,
 	})
 }
 
