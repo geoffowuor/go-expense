@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 
+	"github.com/geoffowuor/go-expense/internals/handlers"
 	"github.com/geoffowuor/go-expense/internals/models"
 	"github.com/gofiber/fiber/v3"
 	"gorm.io/driver/sqlite"
@@ -18,8 +19,11 @@ func main() {
 	}
 
 	db.AutoMigrate(&models.Category{}, &models.Expense{})
+	expenseHandler := handlers.NewExpenseHandler(db)
 
 	app := fiber.New()
+
+	app.Post("/api/categories", expenseHandler.CreateCategory)
 
 	log.Fatal(app.Listen(":3000"))
 
